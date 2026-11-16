@@ -1,0 +1,28 @@
+{
+  "baselineCommit": "74ed6d258f84a023bce54cc4b906447bf436aeb7",
+  "branch": "feature/payment-allocation",
+  "files": {
+    "backend/pom.xml": "7bf6538e03305a9218b56d105d64ad4c08eeb425501a38d202947aa2b89bae36",
+    "backend/src/main/java/cn/course/receipts/ReceiptsApplication.java": "225979ce6ace6804420334d6162c4a16f2467098fca121005b31897c3c9bbe58",
+    "backend/src/main/java/cn/course/receipts/common/Api.java": "ae69858eeb771ee62a7704fc1c01b7e2249c13edd8da2ac7db635ea8821f2f4e",
+    "backend/src/main/java/cn/course/receipts/common/ApiErrors.java": "bfd22358f10c56ace36d40c26fc1c94614d3bbc37816ec88cc47eb0a46ecdbf5",
+    "backend/src/main/java/cn/course/receipts/common/ApiException.java": "3dd510679273f98ba7a8d273912ca25b3ee04f9ebbc6ef4e8d6f8bef0704e4a7",
+    "backend/src/main/java/cn/course/receipts/common/CommonConfiguration.java": "b20df0da2536b92689a5bcdc36a1a8575602310e8a6619b12402565fe175dab8",
+    "backend/src/main/java/cn/course/receipts/common/CustomerWriteLock.java": "db8b3aae2160efce26b6fa024b36c4c0199f471f3b888927c75105b2c96ddf03",
+    "backend/src/main/java/cn/course/receipts/common/Inputs.java": "a59d7a2435ac6cdaed1db99156409a823b8ca465725d9d60c4869e9e851c922b",
+    "backend/src/main/java/cn/course/receipts/common/ReceivableBalanceQuery.java": "24c7b34f6cd10755f535720de3110d57a78023de2451805129ce023da8beb607",
+    "backend/src/main/java/cn/course/receipts/payment/IdempotentWrites.java": "eb59fa0dc2fe9648d06d58223b7a18a31ae6fbad4e5a6100b7b881bb6087adf5",
+    "backend/src/main/java/cn/course/receipts/payment/PaymentController.java": "633ea37cd76d32e32568737d5214e5a956c0b29abd70d9ea8b4001ad08a6d276",
+    "backend/src/main/java/cn/course/receipts/payment/PaymentInput.java": "210f5674d59c2e45e43ccf4d8e609568192d49d794fdc560ddae3ea53d332d7e",
+    "backend/src/main/java/cn/course/receipts/payment/PaymentQueries.java": "4e67c08786875bbf6f399715454b52a5572a5948b4250a22e8fc809eee57465a",
+    "backend/src/main/java/cn/course/receipts/payment/PaymentService.java": "2f6a64b6554b928398481817377f67273d7f6cb81dbc3e68bed2c52cbe2c0788",
+    "backend/src/main/java/cn/course/receipts/report/ReportController.java": "024f6d54e4b91cfe4b932ed16c37f5120dbcb6838d55fd6fb9e74bd1f45105b3",
+    "backend/src/main/java/cn/course/receipts/report/ReportService.java": "7b92cfbf1223dcc1fca7b7958aa635710a6dd11017649d2f175b2301e743fc9d",
+    "backend/src/main/resources/application.yml": "abc4f8897a9db20d4b5117ce72b2637445a42ff6e4b437e1ea03ec97da532465",
+    "backend/src/main/resources/db/migration/V2__payment_tables.sql": "5fa0a39a558b62c49c0bff8796f0a21067935132331c92dc34f3ae70f751e607",
+    "backend/src/test/java/cn/course/receipts/BIntegrationTest.java": "38cb2cea77536f8444e125ff6d834371a024e492ddd25bdcf70a5f47f923f7b0",
+    "backend/src/test/java/cn/course/receipts/SchemaTest.java": "ede46fee578c58f53d465a095c4d1c61c8bfd44b1902456e816ae5f21892d51a",
+    "backend/src/test/resources/demo/R__demo_seed.sql": "11e81d46fb60da329cd46c7aeb545c240cda8c2b1954df62c9c7f9528880678f",
+    "backend/src/test/resources/fixtures/V1__a_tables.sql": "1c4baf36e604a03c4a4bb966d331d7ea1f8214fdba18c8b062ccf34bc74f2ffb"
+  }
+}

@@ -1,0 +1,48 @@
+# 测试先行失败摘录
+
+下列是实现前或修复前确认的红灯，不是当前回归状态。
+
+## 阶段 1 缺少 V2
+
+```text
+[ERROR] SchemaTest.bTablesEnforceMoneyForeignKeysAndActiveReferences:21
+expected: 3
+ but was: 0
+[INFO] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+```
+
+## 阶段 2 缺少接口
+
+```text
+[ERROR] BIntegrationTest.manualFixtureAppendVoidAndReplayPreserveHistory
+expected: 201
+ but was: 404
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0
+```
+
+## 阶段 3 缺少查询
+
+```text
+[ERROR] BIntegrationTest.paymentListFiltersPaginationDetailAndLiteralLike
+expected: 200
+ but was: 405
+[ERROR] BIntegrationTest.summaryDailyAndVoidUseIndependentCurrentEffectiveTotals
+expected: 200
+ but was: 404
+```
+
+## 边界缺陷修复
+
+测试发现流水号 `ß` 经 Unicode 大写转为 `SS` 后会被错误接受；现在先验证原字符为 ASCII 允许集，再规范化大小写。
+
+```text
+期望 HTTP 400 VALIDATION_ERROR；修复前实际 HTTP 201，referenceNo=SS。
+```
+
+并发复核发现给已作废回款追加核销时，先检查了不存在的应收，导致 404；现先在客户锁下读取回款状态，再依合同、应收、回款顺序加锁，确保返回 409 PAYMENT_VOID。
+
+```text
+期望 HTTP 409 PAYMENT_VOID；修复前实际 HTTP 404。
+```
+
+最终 red-to-green 复测详见《成员B开发与测试记录》和 `自动测试结果.json`。

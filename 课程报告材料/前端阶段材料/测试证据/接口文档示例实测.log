@@ -1,0 +1,578 @@
+本次请求与响应保存在：/var/folders/2x/8ws7_59919g8tb74t1r65dfr0000gn/T/tmp.J6jchEXGGG
+
+baseline HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "asOfDate": "2026-11-16",
+        "contractAmount": "15000.00",
+        "receivableAmount": "15000.00",
+        "receivedAmount": "0.00",
+        "allocatedAmount": "0.00",
+        "outstandingAmount": "15000.00",
+        "unallocatedAmount": "0.00",
+        "overdueAmount": "0.00"
+    }
+}
+
+customer HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "asOfDate": "2026-11-16",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "contractAmount": "15000.00",
+        "receivableAmount": "15000.00",
+        "receivedAmount": "0.00",
+        "allocatedAmount": "0.00",
+        "outstandingAmount": "15000.00",
+        "unallocatedAmount": "0.00",
+        "overdueAmount": "0.00"
+    }
+}
+
+create HTTP 201
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "id": "1",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "paymentDate": "2026-11-16",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "status": "ACTIVE",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "voidReason": null,
+        "voidedAt": null,
+        "allocatedAmount": "4500.00",
+        "unallocatedAmount": "500.00",
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "updatedAt": "2026-11-16T20:28:17+08:00",
+        "allocations": [
+            {
+                "id": "1",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "2",
+                "receivableId": "2",
+                "receivableNo": "AR-002",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            }
+        ]
+    }
+}
+
+detail HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "id": "1",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "paymentDate": "2026-11-16",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "status": "ACTIVE",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "voidReason": null,
+        "voidedAt": null,
+        "allocatedAmount": "4500.00",
+        "unallocatedAmount": "500.00",
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "updatedAt": "2026-11-16T20:28:17+08:00",
+        "allocations": [
+            {
+                "id": "1",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "2",
+                "receivableId": "2",
+                "receivableNo": "AR-002",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            }
+        ]
+    }
+}
+
+customer_after_create HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "asOfDate": "2026-11-16",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "contractAmount": "15000.00",
+        "receivableAmount": "15000.00",
+        "receivedAmount": "5000.00",
+        "allocatedAmount": "4500.00",
+        "outstandingAmount": "10500.00",
+        "unallocatedAmount": "500.00",
+        "overdueAmount": "0.00"
+    }
+}
+
+daily HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": [
+        {
+            "date": "2026-11-16",
+            "receivedAmount": "5000.00",
+            "paymentCount": 1
+        }
+    ]
+}
+
+filtered HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "items": [
+            {
+                "id": "1",
+                "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+                "customerId": "1",
+                "customerName": "\u6f14\u793a\u5ba2\u6237",
+                "paymentDate": "2026-11-16",
+                "amount": "5000.00",
+                "method": "BANK_TRANSFER",
+                "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+                "status": "ACTIVE",
+                "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+                "voidReason": null,
+                "voidedAt": null,
+                "allocatedAmount": "4500.00",
+                "unallocatedAmount": "500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00",
+                "updatedAt": "2026-11-16T20:28:17+08:00"
+            }
+        ],
+        "size": 20,
+        "total": 1,
+        "page": 1
+    }
+}
+
+replay HTTP 201
+{
+    "code": "OK",
+    "data": {
+        "id": "1",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "status": "ACTIVE",
+        "voidedAt": null,
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "updatedAt": "2026-11-16T20:28:17+08:00",
+        "customerId": "1",
+        "voidReason": null,
+        "allocations": [
+            {
+                "id": "1",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00",
+                "receivableId": "1",
+                "receivableNo": "AR-001"
+            },
+            {
+                "id": "2",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00",
+                "receivableId": "2",
+                "receivableNo": "AR-002"
+            }
+        ],
+        "paymentDate": "2026-11-16",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "allocatedAmount": "4500.00",
+        "unallocatedAmount": "500.00"
+    },
+    "message": "success"
+}
+
+conflict HTTP 409
+{
+    "code": "IDEMPOTENCY_CONFLICT",
+    "message": "\u540c\u4e00\u5e42\u7b49\u952e\u4e0d\u80fd\u7528\u4e8e\u4e0d\u540c\u8bf7\u6c42",
+    "data": null
+}
+
+invalid HTTP 400
+{
+    "code": "VALIDATION_ERROR",
+    "message": "\u8bf7\u6c42\u5b57\u6bb5\u4e0d\u7b26\u5408\u5f00\u53d1\u516c\u7ea6",
+    "data": {
+        "field": "amount"
+    }
+}
+
+unknown HTTP 400
+{
+    "code": "VALIDATION_ERROR",
+    "message": "\u8bf7\u6c42\u5b57\u6bb5\u4e0d\u7b26\u5408\u5f00\u53d1\u516c\u7ea6",
+    "data": {
+        "field": "sort"
+    }
+}
+
+repeated HTTP 400
+{
+    "code": "VALIDATION_ERROR",
+    "message": "\u8bf7\u6c42\u5b57\u6bb5\u4e0d\u7b26\u5408\u5f00\u53d1\u516c\u7ea6",
+    "data": {
+        "field": "page"
+    }
+}
+
+allocate HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "id": "1",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "paymentDate": "2026-11-16",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "status": "ACTIVE",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "voidReason": null,
+        "voidedAt": null,
+        "allocatedAmount": "5000.00",
+        "unallocatedAmount": "0.00",
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "updatedAt": "2026-11-16T20:28:18+08:00",
+        "allocations": [
+            {
+                "id": "1",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "2",
+                "receivableId": "2",
+                "receivableNo": "AR-002",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "3",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "500.00",
+                "createdAt": "2026-11-16T20:28:18+08:00"
+            }
+        ]
+    }
+}
+
+after_allocate HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "asOfDate": "2026-11-16",
+        "contractAmount": "15000.00",
+        "receivableAmount": "15000.00",
+        "receivedAmount": "5000.00",
+        "allocatedAmount": "5000.00",
+        "outstandingAmount": "10000.00",
+        "unallocatedAmount": "0.00",
+        "overdueAmount": "0.00"
+    }
+}
+
+void HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "id": "1",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "paymentDate": "2026-11-16",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "status": "VOID",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "voidReason": "\u63a5\u53e3\u9a8c\u6536\u7ed3\u675f\uff0c\u6062\u590d\u6f14\u793a\u4f59\u989d",
+        "voidedAt": "2026-11-16T20:28:18+08:00",
+        "allocatedAmount": "0.00",
+        "unallocatedAmount": "0.00",
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "updatedAt": "2026-11-16T20:28:18+08:00",
+        "allocations": [
+            {
+                "id": "1",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "2",
+                "receivableId": "2",
+                "receivableNo": "AR-002",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "3",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "500.00",
+                "createdAt": "2026-11-16T20:28:18+08:00"
+            }
+        ]
+    }
+}
+
+current HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "id": "1",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "paymentDate": "2026-11-16",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "status": "VOID",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "voidReason": "\u63a5\u53e3\u9a8c\u6536\u7ed3\u675f\uff0c\u6062\u590d\u6f14\u793a\u4f59\u989d",
+        "voidedAt": "2026-11-16T20:28:18+08:00",
+        "allocatedAmount": "0.00",
+        "unallocatedAmount": "0.00",
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "updatedAt": "2026-11-16T20:28:18+08:00",
+        "allocations": [
+            {
+                "id": "1",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "2",
+                "receivableId": "2",
+                "receivableNo": "AR-002",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "3",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "500.00",
+                "createdAt": "2026-11-16T20:28:18+08:00"
+            }
+        ]
+    }
+}
+
+restored HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "asOfDate": "2026-11-16",
+        "contractAmount": "15000.00",
+        "receivableAmount": "15000.00",
+        "receivedAmount": "0.00",
+        "allocatedAmount": "0.00",
+        "outstandingAmount": "15000.00",
+        "unallocatedAmount": "0.00",
+        "overdueAmount": "0.00"
+    }
+}
+
+void_replay HTTP 200
+{
+    "code": "OK",
+    "data": {
+        "id": "1",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "status": "VOID",
+        "voidedAt": "2026-11-16T20:28:18+08:00",
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "updatedAt": "2026-11-16T20:28:18+08:00",
+        "customerId": "1",
+        "voidReason": "\u63a5\u53e3\u9a8c\u6536\u7ed3\u675f\uff0c\u6062\u590d\u6f14\u793a\u4f59\u989d",
+        "allocations": [
+            {
+                "id": "1",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00",
+                "receivableId": "1",
+                "receivableNo": "AR-001"
+            },
+            {
+                "id": "2",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00",
+                "receivableId": "2",
+                "receivableNo": "AR-002"
+            },
+            {
+                "id": "3",
+                "amount": "500.00",
+                "createdAt": "2026-11-16T20:28:18+08:00",
+                "receivableId": "1",
+                "receivableNo": "AR-001"
+            }
+        ],
+        "paymentDate": "2026-11-16",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "allocatedAmount": "0.00",
+        "unallocatedAmount": "0.00"
+    },
+    "message": "success"
+}
+
+void_again HTTP 409
+{
+    "code": "PAYMENT_VOID",
+    "message": "\u56de\u6b3e\u5df2\u4f5c\u5e9f",
+    "data": null
+}
+
+old_create HTTP 201
+{
+    "code": "OK",
+    "data": {
+        "id": "1",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "status": "ACTIVE",
+        "voidedAt": null,
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "updatedAt": "2026-11-16T20:28:17+08:00",
+        "customerId": "1",
+        "voidReason": null,
+        "allocations": [
+            {
+                "id": "1",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00",
+                "receivableId": "1",
+                "receivableNo": "AR-001"
+            },
+            {
+                "id": "2",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00",
+                "receivableId": "2",
+                "receivableNo": "AR-002"
+            }
+        ],
+        "paymentDate": "2026-11-16",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "allocatedAmount": "4500.00",
+        "unallocatedAmount": "500.00"
+    },
+    "message": "success"
+}
+
+latest HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": {
+        "id": "1",
+        "paymentNo": "PAY-B786648DA6064FB7921DA4415DE37F92",
+        "customerId": "1",
+        "customerName": "\u6f14\u793a\u5ba2\u6237",
+        "paymentDate": "2026-11-16",
+        "amount": "5000.00",
+        "method": "BANK_TRANSFER",
+        "referenceNo": "DEMO-A3CEFDF2-71AF-454A-AAAF-8F87C378CD8B",
+        "status": "VOID",
+        "note": "\u63a5\u53e3\u5bf9\u63a5\u6f14\u793a",
+        "voidReason": "\u63a5\u53e3\u9a8c\u6536\u7ed3\u675f\uff0c\u6062\u590d\u6f14\u793a\u4f59\u989d",
+        "voidedAt": "2026-11-16T20:28:18+08:00",
+        "allocatedAmount": "0.00",
+        "unallocatedAmount": "0.00",
+        "createdAt": "2026-11-16T20:28:17+08:00",
+        "updatedAt": "2026-11-16T20:28:18+08:00",
+        "allocations": [
+            {
+                "id": "1",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "3000.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "2",
+                "receivableId": "2",
+                "receivableNo": "AR-002",
+                "amount": "1500.00",
+                "createdAt": "2026-11-16T20:28:17+08:00"
+            },
+            {
+                "id": "3",
+                "receivableId": "1",
+                "receivableNo": "AR-001",
+                "amount": "500.00",
+                "createdAt": "2026-11-16T20:28:18+08:00"
+            }
+        ]
+    }
+}
+
+daily_restored HTTP 200
+{
+    "code": "OK",
+    "message": "success",
+    "data": [
+        {
+            "date": "2026-11-16",
+            "receivedAmount": "0.00",
+            "paymentCount": 0
+        }
+    ]
+}

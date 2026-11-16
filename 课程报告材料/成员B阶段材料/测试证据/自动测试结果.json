@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "java": "17.0.21",
+    "springBoot": "3.5.7",
+    "mysql": "8.4.7",
+    "jvmTimezone": "America/New_York"
+  },
+  "result": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "cn.course.receipts.BIntegrationTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.course.receipts.SchemaTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

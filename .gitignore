@@ -24,3 +24,13 @@ mysql-data/
 
 # Local isolated checkouts
 .worktrees/
+
+# Frontend test/build caches
+*.tsbuildinfo
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+
+# Reviewed API handoff evidence (contains demo HTTP responses only)
+!课程报告材料/前端阶段材料/测试证据/接口文档示例实测.log

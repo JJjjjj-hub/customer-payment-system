@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-16T12:30:25.937Z",
+  "source": "real browser + Vite proxy + disposable MySQL",
+  "before": {
+    "asOfDate": "2026-11-16",
+    "contractAmount": "15000.00",
+    "receivableAmount": "15000.00",
+    "receivedAmount": "0.00",
+    "allocatedAmount": "0.00",
+    "outstandingAmount": "15000.00",
+    "unallocatedAmount": "0.00",
+    "overdueAmount": "0.00"
+  },
+  "paymentId": "11",
+  "afterCreate": {
+    "asOfDate": "2026-11-16",
+    "contractAmount": "15000.00",
+    "receivableAmount": "15000.00",
+    "receivedAmount": "5000.00",
+    "allocatedAmount": "4500.00",
+    "outstandingAmount": "10500.00",
+    "unallocatedAmount": "500.00",
+    "overdueAmount": "0.00"
+  },
+  "detailAfterCreate": {
+    "id": "11",
+    "paymentNo": "PAY-3C24CC28A7124E619BF5D2C1BDEAE25F",
+    "customerId": "1",
+    "customerName": "演示客户",
+    "paymentDate": "2026-11-16",
+    "amount": "5000.00",
+    "method": "BANK_TRANSFER",
+    "referenceNo": "SCREENSHOT-1794832228455",
+    "status": "ACTIVE",
+    "note": "一期到账",
+    "voidReason": null,
+    "voidedAt": null,
+    "allocatedAmount": "4500.00",
+    "unallocatedAmount": "500.00",
+    "createdAt": "2026-11-16T20:30:28+08:00",
+    "updatedAt": "2026-11-16T20:30:28+08:00",
+    "allocations": [
+      {
+        "id": "20",
+        "receivableId": "1",
+        "receivableNo": "AR-001",
+        "amount": "3000.00",
+        "createdAt": "2026-11-16T20:30:28+08:00"
+      },
+      {
+        "id": "21",
+        "receivableId": "2",
+        "receivableNo": "AR-002",
+        "amount": "1500.00",
+        "createdAt": "2026-11-16T20:30:28+08:00"
+      }
+    ]
+  },
+  "afterAppend": {
+    "asOfDate": "2026-11-16",
+    "contractAmount": "15000.00",
+    "receivableAmount": "15000.00",
+    "receivedAmount": "5000.00",
+    "allocatedAmount": "5000.00",
+    "outstandingAmount": "10000.00",
+    "unallocatedAmount": "0.00",
+    "overdueAmount": "0.00"
+  },
+  "afterVoid": {
+    "asOfDate": "2026-11-16",
+    "contractAmount": "15000.00",
+    "receivableAmount": "15000.00",
+    "receivedAmount": "0.00",
+    "allocatedAmount": "0.00",
+    "outstandingAmount": "15000.00",
+    "unallocatedAmount": "0.00",
+    "overdueAmount": "0.00"
+  },
+  "detailAfterVoid": {
+    "id": "11",
+    "paymentNo": "PAY-3C24CC28A7124E619BF5D2C1BDEAE25F",
+    "customerId": "1",
+    "customerName": "演示客户",
+    "paymentDate": "2026-11-16",
+    "amount": "5000.00",
+    "method": "BANK_TRANSFER",
+    "referenceNo": "SCREENSHOT-1794832228455",
+    "status": "VOID",
+    "note": "一期到账",
+    "voidReason": "截图与报告闭环验收完成",
+    "voidedAt": "2026-11-16T20:30:31+08:00",
+    "allocatedAmount": "0.00",
+    "unallocatedAmount": "0.00",
+    "createdAt": "2026-11-16T20:30:28+08:00",
+    "updatedAt": "2026-11-16T20:30:31+08:00",
+    "allocations": [
+      {
+        "id": "20",
+        "receivableId": "1",
+        "receivableNo": "AR-001",
+        "amount": "3000.00",
+        "createdAt": "2026-11-16T20:30:28+08:00"
+      },
+      {
+        "id": "21",
+        "receivableId": "2",
+        "receivableNo": "AR-002",
+        "amount": "1500.00",
+        "createdAt": "2026-11-16T20:30:28+08:00"
+      },
+      {
+        "id": "22",
+        "receivableId": "1",
+        "receivableNo": "AR-001",
+        "amount": "500.00",
+        "createdAt": "2026-11-16T20:30:31+08:00"
+      }
+    ]
+  },
+  "pageErrors": []
+}

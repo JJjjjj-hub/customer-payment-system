@@ -1,0 +1,139 @@
+{
+  "transport": "real HTTP / embedded Tomcat + MySQL",
+  "before": {
+    "code": "OK",
+    "message": "success",
+    "data": {
+      "asOfDate": "2026-11-12",
+      "contractAmount": "15000.00",
+      "receivableAmount": "15000.00",
+      "receivedAmount": "0.00",
+      "allocatedAmount": "0.00",
+      "outstandingAmount": "15000.00",
+      "unallocatedAmount": "0.00",
+      "overdueAmount": "0.00"
+    }
+  },
+  "createRequest": {
+    "customerId": "1",
+    "paymentDate": "2026-11-12",
+    "amount": "5000.00",
+    "method": "BANK_TRANSFER",
+    "referenceNo": "DEMO-001",
+    "allocations": [
+      {
+        "receivableId": "1",
+        "amount": "3000.00"
+      },
+      {
+        "receivableId": "2",
+        "amount": "1500.00"
+      }
+    ]
+  },
+  "createStatus": 201,
+  "created": {
+    "code": "OK",
+    "message": "success",
+    "data": {
+      "id": "1",
+      "paymentNo": "PAY-E07CBDB606824472B0D08872449CD03B",
+      "customerId": "1",
+      "customerName": "演示客户",
+      "paymentDate": "2026-11-12",
+      "amount": "5000.00",
+      "method": "BANK_TRANSFER",
+      "referenceNo": "DEMO-001",
+      "status": "ACTIVE",
+      "note": null,
+      "voidReason": null,
+      "voidedAt": null,
+      "allocatedAmount": "4500.00",
+      "unallocatedAmount": "500.00",
+      "createdAt": "2026-11-12T14:21:23+08:00",
+      "updatedAt": "2026-11-12T14:21:23+08:00",
+      "allocations": [
+        {
+          "id": "1",
+          "receivableId": "1",
+          "receivableNo": "AR-001",
+          "amount": "3000.00",
+          "createdAt": "2026-11-12T14:21:23+08:00"
+        },
+        {
+          "id": "2",
+          "receivableId": "2",
+          "receivableNo": "AR-002",
+          "amount": "1500.00",
+          "createdAt": "2026-11-12T14:21:23+08:00"
+        }
+      ]
+    }
+  },
+  "after": {
+    "code": "OK",
+    "message": "success",
+    "data": {
+      "asOfDate": "2026-11-12",
+      "contractAmount": "15000.00",
+      "receivableAmount": "15000.00",
+      "receivedAmount": "5000.00",
+      "allocatedAmount": "4500.00",
+      "outstandingAmount": "10500.00",
+      "unallocatedAmount": "500.00",
+      "overdueAmount": "0.00"
+    }
+  },
+  "void": {
+    "code": "OK",
+    "message": "success",
+    "data": {
+      "id": "1",
+      "paymentNo": "PAY-E07CBDB606824472B0D08872449CD03B",
+      "customerId": "1",
+      "customerName": "演示客户",
+      "paymentDate": "2026-11-12",
+      "amount": "5000.00",
+      "method": "BANK_TRANSFER",
+      "referenceNo": "DEMO-001",
+      "status": "VOID",
+      "note": null,
+      "voidReason": "人工验收演示",
+      "voidedAt": "2026-11-12T14:21:23+08:00",
+      "allocatedAmount": "0.00",
+      "unallocatedAmount": "0.00",
+      "createdAt": "2026-11-12T14:21:23+08:00",
+      "updatedAt": "2026-11-12T14:21:23+08:00",
+      "allocations": [
+        {
+          "id": "1",
+          "receivableId": "1",
+          "receivableNo": "AR-001",
+          "amount": "3000.00",
+          "createdAt": "2026-11-12T14:21:23+08:00"
+        },
+        {
+          "id": "2",
+          "receivableId": "2",
+          "receivableNo": "AR-002",
+          "amount": "1500.00",
+          "createdAt": "2026-11-12T14:21:23+08:00"
+        }
+      ]
+    }
+  },
+  "restored": {
+    "code": "OK",
+    "message": "success",
+    "data": {
+      "asOfDate": "2026-11-12",
+      "contractAmount": "15000.00",
+      "receivableAmount": "15000.00",
+      "receivedAmount": "0.00",
+      "allocatedAmount": "0.00",
+      "outstandingAmount": "15000.00",
+      "unallocatedAmount": "0.00",
+      "overdueAmount": "0.00"
+    }
+  }
+}
