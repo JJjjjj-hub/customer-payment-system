@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-16",
+  "branch": "feature/payment-allocation",
+  "head": "74ed6d258f84a023bce54cc4b906447bf436aeb7",
+  "frontendUnit": {
+    "passed": 9,
+    "total": 9
+  },
+  "browser": {
+    "startTime": "2026-11-16T12:28:36.064Z",
+    "duration": 32424.574999999997,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "launcherRegressionExit": 0,
+  "interfaceExample": {
+    "calls": 22,
+    "exit": 0,
+    "port": 18081,
+    "database": "disposable MySQL"
+  },
+  "buildExit": 0,
+  "formatCheckExit": 0,
+  "npmCiExit": 0,
+  "auditExit": 0,
+  "node": "24.11.1",
+  "chromium": "131.0.6778.204 headless shell",
+  "packages": {
+    "react": "19.3.1",
+    "@fluentui/react-components": "9.75.2",
+    "@tabler/icons-react": "3.52.0",
+    "vite": "7.3.8",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "@playwright/test": "1.65.1"
+  },
+  "backend": "Java17.0.21 / SpringBoot3.5.7 / MySQL8.4.7, real disposable HTTP demo",
+  "git": "No add/commit/push/merge; waiting for user acceptance"
+}

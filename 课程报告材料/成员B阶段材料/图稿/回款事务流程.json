@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "成员 B 回款事务与幂等流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1200,
+      600
+    ],
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "write",
+      "label": "首次请求写事务"
+    },
+    {
+      "id": "replay",
+      "label": "重复键恢复"
+    },
+    {
+      "id": "failure",
+      "label": "业务失败"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "key",
+    "lock",
+    "validate",
+    "save",
+    "commit"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "lane": "write",
+      "col": 0,
+      "type": "frontend",
+      "label": "接收请求",
+      "sublabel": "JSON 与 UUID v4",
+      "width": 140
+    },
+    {
+      "id": "key",
+      "lane": "write",
+      "col": 1,
+      "type": "database",
+      "label": "占用幂等键",
+      "sublabel": "先 INSERT 后客户锁",
+      "width": 140
+    },
+    {
+      "id": "lock",
+      "lane": "write",
+      "col": 2,
+      "type": "database",
+      "label": "锁定客户行",
+      "sublabel": "READ_COMMITTED",
+      "width": 140
+    },
+    {
+      "id": "validate",
+      "lane": "write",
+      "col": 3,
+      "type": "backend",
+      "label": "校验核销",
+      "sublabel": "归属 状态 最新余额",
+      "width": 140
+    },
+    {
+      "id": "save",
+      "lane": "write",
+      "col": 4,
+      "type": "database",
+      "label": "写入并存快照",
+      "sublabel": "业务与完整响应",
+      "width": 140
+    },
+    {
+      "id": "commit",
+      "lane": "write",
+      "col": 5,
+      "type": "backend",
+      "label": "原子提交",
+      "sublabel": "201 或 200",
+      "width": 140
+    },
+    {
+      "id": "rollback_retry",
+      "lane": "replay",
+      "col": 1,
+      "type": "backend",
+      "label": "回滚重试事务",
+      "sublabel": "重复 INSERT 结束",
+      "width": 140
+    },
+    {
+      "id": "read",
+      "lane": "replay",
+      "col": 2,
+      "type": "database",
+      "label": "新事务读快照",
+      "sublabel": "比较方法 路径 摘要",
+      "width": 140
+    },
+    {
+      "id": "reply",
+      "lane": "replay",
+      "col": 3,
+      "type": "backend",
+      "label": "返回存档结果",
+      "sublabel": "不一致则返回 409",
+      "width": 140
+    },
+    {
+      "id": "rollback",
+      "lane": "failure",
+      "col": 3,
+      "type": "database",
+      "label": "整体回滚",
+      "sublabel": "业务与幂等行均撤销",
+      "width": 140
+    },
+    {
+      "id": "error",
+      "lane": "failure",
+      "col": 4,
+      "type": "backend",
+      "label": "返回错误包络",
+      "sublabel": "锁冲突为 503",
+      "width": 140
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "key",
+      "role": "main"
+    },
+    {
+      "from": "key",
+      "to": "lock",
+      "role": "main"
+    },
+    {
+      "from": "lock",
+      "to": "validate",
+      "role": "main"
+    },
+    {
+      "from": "validate",
+      "to": "save",
+      "role": "main"
+    },
+    {
+      "from": "save",
+      "to": "commit",
+      "role": "main"
+    },
+    {
+      "from": "key",
+      "to": "rollback_retry",
+      "label": "重复键",
+      "role": "branch"
+    },
+    {
+      "from": "rollback_retry",
+      "to": "read",
+      "role": "branch"
+    },
+    {
+      "from": "read",
+      "to": "reply",
+      "role": "branch"
+    },
+    {
+      "from": "validate",
+      "to": "rollback",
+      "label": "校验失败",
+      "role": "error"
+    },
+    {
+      "from": "rollback",
+      "to": "error",
+      "role": "error"
+    }
+  ]
+}
