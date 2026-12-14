@@ -146,7 +146,7 @@ export function PaymentForm({
               label="客户 ID"
               value={body.customerId}
               onChange={(v) => field('customerId', v)}
-              hint="A 查询接口待接入，暂用已知客户 ID"
+              hint="在客户管理的详情中查看记录 ID"
               required
             />
             <TextField

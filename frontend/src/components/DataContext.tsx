@@ -53,28 +53,31 @@ export function DataProvider({ children }: { children: ReactNode }) {
   }, []);
   const send = useCallback(
     async (request: RequestSnapshot, track = false) => {
-      const write = request.method === 'POST';
+      const write = request.method !== 'GET';
+      const idempotent = write && request.key !== undefined;
       if (write) {
         if (writing.current) throw new Error('写请求正在执行，请等待');
         if (pendingRef.current && JSON.stringify(pendingRef.current) !== JSON.stringify(request))
           throw new Error('先处理待确认请求，避免重复登记');
         // Persist before transmission: a refresh must not silently create a new operation.
-        if (!persist(PENDING_KEY, request))
-          throw new Error('无法保存待确认请求，请允许此站点使用会话存储后重试');
-        pendingRef.current = request;
-        setPending(request);
+        if (idempotent) {
+          if (!persist(PENDING_KEY, request))
+            throw new Error('无法保存待确认请求，请允许此站点使用会话存储后重试');
+          pendingRef.current = request;
+          setPending(request);
+        }
         writing.current = true;
         setBusy(true);
       }
       try {
         const result = await execute(request);
-        if (track || write)
+        if (track || idempotent)
           setHistory((previous) => {
             const next = [result, ...previous].slice(0, 40);
             persist(HISTORY_KEY, next);
             return next;
           });
-        if (write && !result.uncertain) {
+        if (idempotent && !result.uncertain) {
           pendingRef.current = null;
           setPending(null);
           persist(PENDING_KEY, null);

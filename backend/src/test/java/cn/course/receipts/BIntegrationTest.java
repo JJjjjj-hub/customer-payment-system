@@ -43,7 +43,7 @@ class BIntegrationTest {
     r.add(
         "spring.datasource.hikari.connection-init-sql",
         () -> "SET time_zone='+08:00', innodb_lock_wait_timeout=1");
-    r.add("spring.flyway.locations", () -> "classpath:fixtures,classpath:db/migration");
+    r.add("spring.flyway.locations", () -> "classpath:db/migration");
   }
 
   @Autowired MockMvc http;
