@@ -18,13 +18,13 @@ class SchemaTest {
     var ds = new DriverManagerDataSource(url, "root", "");
     Flyway.configure()
         .dataSource(ds)
-        .locations("classpath:fixtures", "classpath:db/migration")
+        .locations("classpath:db/migration")
         .cleanDisabled(false)
         .load()
         .clean();
     Flyway.configure()
         .dataSource(ds)
-        .locations("classpath:fixtures", "classpath:db/migration")
+        .locations("classpath:db/migration")
         .load()
         .migrate();
     jdbc = new JdbcTemplate(ds);

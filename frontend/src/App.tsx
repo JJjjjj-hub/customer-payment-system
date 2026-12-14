@@ -19,14 +19,14 @@ import { Notice } from './components/ui';
 import { Dashboard } from './pages/Dashboard';
 import { Payments } from './pages/Payments';
 import { Reports } from './pages/Reports';
-import { Pending } from './pages/Pending';
+import { BusinessRecords } from './pages/BusinessRecords';
 import { ApiLab } from './pages/ApiLab';
 import type { Summary } from './lib/domain';
 const nav = [
   { id: 'overview', name: '资金总览', icon: IconLayoutDashboard },
-  { id: 'customers', name: '客户管理', icon: IconUsers, pending: true },
-  { id: 'contracts', name: '合同管理', icon: IconFileDescription, pending: true },
-  { id: 'receivables', name: '应收管理', icon: IconCalendarDollar, pending: true },
+  { id: 'customers', name: '客户管理', icon: IconUsers },
+  { id: 'contracts', name: '合同管理', icon: IconFileDescription },
+  { id: 'receivables', name: '应收管理', icon: IconCalendarDollar },
   { id: 'payments', name: '回款管理', icon: IconReceipt },
   { id: 'reports', name: '统计报表', icon: IconChartBar },
   { id: 'api', name: '接口测试', icon: IconTerminal2 },
@@ -88,7 +88,6 @@ export default function App() {
             >
               <n.icon size={19} />
               <span>{n.name}</span>
-              {n.pending && <span className="nav-pending">待接入</span>}
             </a>
           ))}
         </nav>
@@ -96,7 +95,7 @@ export default function App() {
           <span className="workspace-mark">AB</span>
           <div>
             <strong>课程协作项目</strong>
-            <small>成员 B · 回款与统计</small>
+            <small>客户、合同与回款</small>
           </div>
         </div>
       </aside>
@@ -151,7 +150,7 @@ export default function App() {
           ) : route === 'api' ? (
             <ApiLab />
           ) : route === 'customers' || route === 'contracts' || route === 'receivables' ? (
-            <Pending kind={route} key={route} />
+            <BusinessRecords kind={route} key={route} />
           ) : (
             <>
               <h1>页面未找到</h1>

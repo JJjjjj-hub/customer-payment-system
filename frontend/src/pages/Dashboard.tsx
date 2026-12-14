@@ -82,8 +82,15 @@ export function Dashboard() {
           <ResourceState {...daily} />
           {daily.data && <Trend data={daily.data} />}
         </Panel>
-        <Panel title="业务工作台" subtitle="按实际开发进度开放功能">
+        <Panel title="业务工作台">
           <div className="quick-links">
+            <a href="#/receivables">
+              <span>
+                <strong>应收管理</strong>
+                <small>维护应收计划、查看核销余额</small>
+              </span>
+              <IconArrowRight size={18} />
+            </a>
             <a href="#/payments">
               <span>
                 <strong>回款与核销</strong>
@@ -105,17 +112,6 @@ export function Dashboard() {
               </span>
               <IconArrowRight size={18} />
             </a>
-          </div>
-          <div className="integration-note">
-            <span className="tiny-label">接入进度</span>
-            <p>
-              <i className="status-dot" />
-              成员 B 回款与统计已接入
-            </p>
-            <p>
-              <i className="status-dot pending" />
-              成员 A 客户、合同、应收待接入
-            </p>
           </div>
         </Panel>
       </div>

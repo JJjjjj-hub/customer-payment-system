@@ -1,4 +1,3 @@
--- Test-only A table fixture copied from covenant v1.0; replace with A migration on integration.
 CREATE TABLE customer (
   id BIGINT NOT NULL AUTO_INCREMENT,
   customer_no VARCHAR(32) NOT NULL,

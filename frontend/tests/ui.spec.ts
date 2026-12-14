@@ -1,25 +1,22 @@
 import { test, expect } from '@playwright/test';
 // Tests use the separate disposable MySQL demo; never point at a shared database.
-test('A preview never sends A APIs and disables writes', async ({ page }) => {
-  const unexpected: string[] = [];
-  page.on('request', (r) => {
-    if (/\/api\/(customers|contracts|receivables)/.test(r.url())) unexpected.push(r.url());
-  });
-  await page.goto('/#/customers');
-  await expect(page.getByRole('heading', { name: '客户管理', exact: true })).toBeVisible();
-  for (const [path, title] of [
-    ['customers', '客户'],
-    ['contracts', '合同'],
-    ['receivables', '应收'],
+test('A pages query the real customer, contract and receivable lists', async ({ page }) => {
+  for (const [path, title, businessNo] of [
+    ['customers', '客户', '-001'],
+    ['contracts', '合同', '-001'],
+    ['receivables', '应收', '-001'],
   ]) {
+    const response = page.waitForResponse((r) => r.url().includes(`/api/${path}?`));
     await page.goto(`/#/${path}`);
+    expect((await response).status()).toBe(200);
+    await expect(page.getByRole('heading', { name: title + '管理', exact: true })).toBeVisible();
+    await expect(page.getByRole('cell', { name: new RegExp(businessNo) }).first()).toBeVisible();
     await page.getByRole('button', { name: `新增${title}`, exact: true }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByRole('button', { name: '保存（待接入）' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: '保存', exact: true })).toBeEnabled();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).not.toBeVisible();
   }
-  expect(unexpected).toEqual([]);
 });
 test('real payment creation, allocation, void and current report', async ({ page }) => {
   await page.goto('/#/payments');
@@ -226,4 +223,54 @@ test('long payment numbers fit their own table column', async ({ page }) => {
       });
     expect(fits).toBe(true);
   }
+});
+
+test('records created through A forms carry their IDs into the next business step', async ({
+  page,
+}) => {
+  const suffix = Date.now();
+  const customerNo = `UI-C-${suffix}`;
+  const contractNo = `UI-CT-${suffix}`;
+  const receivableNo = `UI-AR-${suffix}`;
+  const dialog = page.getByRole('dialog');
+
+  async function save(path: string) {
+    const response = page.waitForResponse(
+      (r) => r.url().endsWith('/api/' + path) && r.request().method() === 'POST',
+    );
+    await dialog.getByRole('button', { name: '保存', exact: true }).click();
+    const result = await response;
+    expect(result.status()).toBe(201);
+    const body = await result.json();
+    await expect(dialog).not.toBeVisible();
+    return body.data.id as string;
+  }
+
+  await page.goto('/#/customers');
+  await page.getByRole('button', { name: '新增客户', exact: true }).click();
+  await dialog.getByLabel('客户编号').fill(customerNo);
+  await dialog.getByLabel('客户名称').fill('前端验收客户');
+  const customer = await save('customers');
+  await expect(page.getByRole('cell', { name: customerNo, exact: true })).toBeVisible();
+
+  await page.goto('/#/contracts');
+  await page.getByRole('button', { name: '新增合同', exact: true }).click();
+  await dialog.getByLabel('合同编号').fill(contractNo);
+  await dialog.getByLabel('客户 ID').fill(customer);
+  await dialog.getByLabel('合同名称').fill('前端验收合同');
+  await dialog.getByLabel('合同金额').fill('100.00');
+  const contract = await save('contracts');
+  await expect(page.getByRole('cell', { name: contractNo, exact: true })).toBeVisible();
+
+  await page.goto('/#/receivables');
+  await page.getByRole('button', { name: '新增应收', exact: true }).click();
+  await dialog.getByLabel('应收编号').fill(receivableNo);
+  await dialog.getByLabel('合同 ID').fill(contract);
+  await dialog.getByLabel('应收金额').fill('100.00');
+  await dialog.getByLabel('到期日').fill('2027-12-31');
+  await save('receivables');
+  const entry = page.getByRole('row').filter({ hasText: receivableNo });
+  await expect(entry.getByRole('cell', { name: '未收', exact: true })).toBeVisible();
+  await entry.getByRole('button', { name: '详情' }).click();
+  await expect(dialog.getByText(receivableNo, { exact: true })).toBeVisible();
 });

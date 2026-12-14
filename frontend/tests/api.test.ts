@@ -40,17 +40,20 @@ it('retries the frozen request without regenerating key or body after lost respo
   expect(requests[1]).toEqual(requests[0]);
   expect(op.key).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 });
-it('limits the client to B routes, rejecting absolute URLs and A routes', () => {
+it('validates business routes and only assigns idempotency keys to payment writes', () => {
   for (const path of [
-    '/api/customers',
+    '/api/customers/1',
     'https://example.com/api/payments',
     '/api/payments/1/../2',
-    '/api/payments?x=%0a',
   ]) {
-    if (path.endsWith('%0a')) continue;
     expect(() => snapshot('POST', path, {})).toThrow();
   }
   expect(() => snapshot('DELETE', '/api/payments/1')).toThrow();
+  expect(() => snapshot('PATCH', '/api/receivables/1/status', {})).toThrow();
+  expect(snapshot('GET', '/api/customers?page=1').key).toBeUndefined();
+  expect(snapshot('POST', '/api/customers', { name: '张三' }).key).toBeUndefined();
+  expect(snapshot('PUT', '/api/receivables/1', { version: 0 }).body).toBe('{"version":0}');
+  expect(snapshot('PATCH', '/api/contracts/1/status', { version: 0 }).key).toBeUndefined();
 });
 it('keeps a 503 write pending and preserves field errors on terminal 400', async () => {
   const local = createServer((req, res) => {
